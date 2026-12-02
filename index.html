@@ -52,8 +52,14 @@ a{color:inherit;text-decoration:none}
 .pick .lab span{font-size:12px;color:#cfcfcf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
 .embed .pick{display:none}
 .frame .pick{bottom:116px}
-/* Som sajten: Åkare är bara en bild i mobilen, ingen film, ingen knapp */
-#rVid,li:has(#rVid) .pp{display:none!important}
+/* Som sajten: Åkare och Ansvar är bilder. "Turas om": en film i taget, i tur och ordning. */
+#rVid,#aVid{opacity:0;transition:opacity .3s}.com video{transition:opacity .3s}
+li:has(#rVid) .pp,.tur li .pp{display:none!important}
+.pick{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;width:min(340px,calc(100% - 24px));border-radius:26px;padding:4px 4px 6px}
+.pick .lab span{max-width:none}
+.mode{grid-column:1/-1;display:flex;gap:2px;background:rgba(255,255,255,.12);border-radius:999px;padding:3px;margin:2px 4px 0}
+.mode button{flex:1;width:auto;height:30px;border-radius:999px;font-size:12px;font-weight:800;color:#d8d8d8;padding:0 12px;white-space:nowrap}
+.mode button[aria-pressed="true"]{background:#fff;color:#121212}
 </style>
 </head>
 <body>
@@ -75,6 +81,7 @@ a{color:inherit;text-decoration:none}
   </div><button class="pp" type="button" aria-label="Pausa videon"><span></span></button></li>
   <li><div class="t sq">
     <img src="img/live_resp_f0.jpg" alt="" style="object-position:50% 50%">
+    <video id="aVid" data-src="img/live_resp.mp4" poster="img/live_resp_f0.jpg" muted loop playsinline preload="none" style="object-position:50% 50%"></video>
     <span class="cap"><span class="h">Ansvar</span></span>
   </div></li>
   <li class="wide"><div class="ren">
@@ -92,6 +99,7 @@ a{color:inherit;text-decoration:none}
   <button type="button" id="prev" aria-label="Föregående förslag"><svg width="10" height="16" viewBox="0 0 10 16" fill="none"><path d="M8.5 14.5L1.5 8L8.5 1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div class="lab" aria-live="polite"><b id="pNum"></b><span id="pName"></span></div>
   <button type="button" id="next" aria-label="Nästa förslag"><svg width="10" height="16" viewBox="0 0 10 16" fill="none"><path d="M1.5 1.5L8.5 8L1.5 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="mode" role="group" aria-label="Läge"><button type="button" id="mSite" aria-pressed="true">Som sajten</button><button type="button" id="mTur" aria-pressed="false">Turas om</button></div>
 </div>
 <script src="opts.js?v=3"></script>
 <script>
@@ -109,14 +117,27 @@ document.querySelectorAll(".pp").forEach(b=>{const v=b.previousElementSibling.qu
   b.onclick=go;});
 function show(){const o=O[i];rImg.src=o.img;rVid.poster=o.img;rVid.removeAttribute("src");rVid.dataset.src=o.vid;rVid.load();rVid.style.opacity=0;icon(rVid.closest("li").querySelector(".pp"),rVid);
   document.getElementById("pNum").textContent=`Förslag ${i+1} av ${O.length}`;document.getElementById("pName").textContent=o.name.replace("Jesper Tjäder, ","");
-  if(!q.has("embed"))history.replaceState(null,"","#"+(i+1));}
+  if(!q.has("embed"))history.replaceState(null,"","#"+(i+1));
+  if(tur){clearTimeout(tt);k=1;step();}}
 document.getElementById("prev").onclick=()=>{i=(i-1+O.length)%O.length;show()};
 document.getElementById("next").onclick=()=>{i=(i+1)%O.length;show()};
 document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")document.getElementById("next").click();if(e.key==="ArrowLeft")document.getElementById("prev").click()});
 let sx=null;document.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
 document.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)document.getElementById(dx<0?"next":"prev").click();sx=null});
-if(!q.has("embed"))document.querySelector(".com video").play().catch(()=>{});
+/* Läget "Turas om": Community, Åkare, Ansvar spelar en i taget. Den som inte spelar visar sin bild. */
+const com=document.querySelector(".com video"), aVid=document.getElementById("aVid");
+const SEQ=[{v:com,ms:5000},{v:rVid,ms:4500},{v:aVid,ms:4000}];
+let tur=q.get("m")==="tur", tt=null, k=0;
+function step(){SEQ.forEach((x,j)=>{if(j!==k){x.v.pause();if(!x.keep)x.v.style.opacity=0}});
+  const c=SEQ[k].v; if(!c.getAttribute("src")&&c.dataset.src)c.src=c.dataset.src; try{c.currentTime=0}catch(e){} c.style.opacity=1; c.play().catch(()=>{});
+  tt=setTimeout(()=>{k=(k+1)%SEQ.length;step()},SEQ[k].ms);}
+function setMode(t){tur=t;document.documentElement.classList.toggle("tur",t);
+  document.getElementById("mSite").setAttribute("aria-pressed",!t);document.getElementById("mTur").setAttribute("aria-pressed",t);
+  clearTimeout(tt); if(t){k=0;step()}else{[rVid,aVid].forEach(v=>{v.pause();v.style.opacity=0});com.style.opacity=1;com.play().catch(()=>{})}}
+document.getElementById("mSite").onclick=()=>setMode(false);
+document.getElementById("mTur").onclick=()=>setMode(true);
 show();
+if(!q.has("embed"))setMode(tur);
 /* Inbäddad: spela bara när telefonen syns på sidan */
 if(q.has("embed")){const vs=[...document.querySelectorAll("video")];vs.forEach(v=>{v.removeAttribute("autoplay");v.pause()});
   addEventListener("message",e=>{if(e.data==="pause")vs.forEach(v=>v.pause());if(e.data==="play")document.querySelector(".com video").play().catch(()=>{})});
