@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Riders i mobilen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;800&display=swap">
+<style>
+/* Kopia av dopesnow.com mobilmeny > Utforska. Mått, färger och typsnitt avlästa från sajten 2 dec 2026 (375 px bred). */
+:root{--ink:rgb(18,18,18);--tile:rgb(236,240,242)}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font-family:Manrope,"Manrope Fallback",system-ui,sans-serif;font-weight:500;-webkit-font-smoothing:antialiased}
+body{min-height:100dvh}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.hdr{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;background:#fff;border-bottom:1px solid rgb(229,229,229);padding-top:env(safe-area-inset-top,0px);height:calc(61px + env(safe-area-inset-top,0px))}
+.hdr .l{display:flex;align-items:center;font-size:16px;font-weight:500}
+.hdr .back{width:66px;height:60px;display:flex;align-items:center;justify-content:flex-start;padding-left:28px}
+.hdr .x{width:58px;height:58px;padding:20px}
+.grid{list-style:none;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:20px 20px 16px}
+.grid>li{position:relative}
+.wide{grid-column:1/-1}
+.t{position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--tile);color:#fff}
+.t img,.t video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.com{height:200px}
+.sq{height:176px}
+.cap{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.com .cap{padding:64px 16px 14px;background:linear-gradient(rgba(0,0,0,0) 0%,rgba(0,0,0,.4) 24%,rgba(0,0,0,.66) 48%,rgba(0,0,0,.86) 100%)}
+.sq .cap{padding:36px 14px 12px;background:linear-gradient(rgba(0,0,0,0) 0%,rgba(0,0,0,.5) 40%,rgba(0,0,0,.82) 100%)}
+.com .tt{display:flex;flex-direction:column;gap:4px}
+.com .h{font-size:28px;font-weight:800;line-height:29.4px;letter-spacing:-.84px}
+.com .s{font-size:14px;font-weight:500;line-height:18.9px;color:rgb(242,242,242)}
+.sq .h,.ren .h{font-size:19px;font-weight:800;line-height:20.9px;letter-spacing:-.38px}
+.pp{position:absolute;top:0;right:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#fff;z-index:2}
+.pp span{width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center}
+.ren{display:flex;height:88px;background:#000;color:#fff}
+.ren .im{position:relative;width:116px;flex:none;background:var(--tile)}
+.ren .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 30%}
+.ren .tx{flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:14px 16px}
+.ren .s{font-size:13px;line-height:17.55px;color:rgb(232,232,232)}
+.ren svg{align-self:center;margin-right:0;flex:none}
+.links{list-style:none;margin:0;padding:4px 20px 0;border-top:1px solid rgb(229,229,229)}
+.links a{display:flex;justify-content:space-between;align-items:center;height:48px;font-size:16px;line-height:20.8px}
+/* Förslagsväljare (finns inte på sajten, döljs när sidan visas inbäddad) */
+.pick{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9;display:flex;align-items:center;gap:2px;background:rgba(18,18,18,.92);color:#fff;border-radius:999px;padding:4px;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100% - 24px)}
+.pick button{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+.pick button:active{background:rgba(255,255,255,.15)}
+.pick .lab{display:grid;text-align:center;padding:0 6px;min-width:0}
+.pick .lab b{font-size:13px;font-weight:800;white-space:nowrap}
+.pick .lab span{font-size:12px;color:#cfcfcf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+.embed .pick{display:none}
+.frame .pick{bottom:116px}
+#rVid{transition:opacity .15s}#rVid,#rImg{cursor:pointer}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="l"><span class="back" aria-hidden="true"><svg width="10" height="16" viewBox="0 0 10 16" fill="none"><path d="M8.5 14.5L1.5 8L8.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Utforska</div>
+  <span class="x" aria-hidden="true"><svg width="18" height="18" fill="none"><path d="M17.707 1.707A1 1 0 0016.293.293L9 7.586 1.707.293A1 1 0 00.293 1.707L7.586 9 .293 16.293a1 1 0 101.414 1.414L9 10.414l7.293 7.293a1 1 0 001.414-1.414L10.414 9l7.293-7.293z" fill="currentColor"/></svg></span>
+</header>
+<nav>
+<ul class="grid">
+  <li class="wide"><div class="t com">
+    <img src="img/live_community_f0.jpg" alt="" style="object-position:50% 62%">
+    <video src="img/live_community.mp4" poster="img/live_community_f0.jpg" muted loop playsinline autoplay preload="auto" style="object-position:50% 62%"></video>
+    <span class="cap"><span class="tt"><span class="h">Community</span><span class="s">Åk med oss.</span></span><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8"/></svg></span>
+  </div><button class="pp" type="button" aria-label="Pausa videon"><span></span></button></li>
+  <li><div class="t sq">
+    <img id="rImg" src="" alt="" style="object-position:50% 50%">
+    <video id="rVid" muted loop playsinline preload="none" style="object-position:50% 50%"></video>
+    <span class="cap"><span class="h">Åkare</span></span>
+  </div><button class="pp" type="button" aria-label="Pausa videon"><span></span></button></li>
+  <li><div class="t sq">
+    <img src="img/live_resp_f0.jpg" alt="" style="object-position:50% 50%">
+    <span class="cap"><span class="h">Ansvar</span></span>
+  </div></li>
+  <li class="wide"><div class="ren">
+    <span class="im"><img src="img/live_renewed.jpg" alt=""></span>
+    <span class="tx"><span class="h">Renewed</span><span class="s">Lagade plagg, billigare än nya.</span></span>
+    <svg width="44" height="18" viewBox="0 0 20 20" fill="none"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8"/></svg>
+  </div></li>
+</ul>
+<ul class="links">
+  <li><a>Om oss <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8"/></svg></a></li>
+  <li><a>Jobba med oss <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8"/></svg></a></li>
+</ul>
+</nav>
+<div class="pick" role="group" aria-label="Byt förslag">
+  <button type="button" id="prev" aria-label="Föregående förslag"><svg width="10" height="16" viewBox="0 0 10 16" fill="none"><path d="M8.5 14.5L1.5 8L8.5 1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="lab" aria-live="polite"><b id="pNum"></b><span id="pName"></span></div>
+  <button type="button" id="next" aria-label="Nästa förslag"><svg width="10" height="16" viewBox="0 0 10 16" fill="none"><path d="M1.5 1.5L8.5 8L1.5 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+<script src="opts.js"></script>
+<script>
+const O=window.RIDERS_OPTS, q=new URLSearchParams(location.search);
+if(q.has("embed"))document.documentElement.classList.add("embed");
+if(q.has("frame"))document.documentElement.classList.add("frame");
+let i=Math.min(Math.max(parseInt(q.get("o")||(location.hash.slice(1))||"1",10)-1,0),O.length-1);
+const PAUSE='<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><rect x="2.5" y="1.5" width="2.5" height="9"/><rect x="7" y="1.5" width="2.5" height="9"/></svg>';
+const PLAY='<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5v9l7.5-4.5z"/></svg>';
+const rImg=document.getElementById("rImg"), rVid=document.getElementById("rVid");
+function icon(btn,v){btn.firstElementChild.innerHTML=v.paused?PLAY:PAUSE;btn.setAttribute("aria-label",v.paused?"Spela upp videon":"Pausa videon")}
+document.querySelectorAll(".pp").forEach(b=>{const v=b.previousElementSibling.querySelector("video");
+  ["play","pause"].forEach(ev=>v.addEventListener(ev,()=>icon(b,v)));icon(b,v);
+  const go=()=>{if(v.paused){if(!v.getAttribute("src")&&v.dataset.src)v.src=v.dataset.src;v.style.opacity=1;v.play().catch(()=>{})}else v.pause()};
+  b.onclick=go; if(v.id==="rVid")b.previousElementSibling.addEventListener("click",go);});
+function show(){const o=O[i];rImg.src=o.img;rVid.poster=o.img;rVid.removeAttribute("src");rVid.dataset.src=o.vid;rVid.load();rVid.style.opacity=0;icon(rVid.closest("li").querySelector(".pp"),rVid);
+  document.getElementById("pNum").textContent=`Förslag ${i+1} av ${O.length}`;document.getElementById("pName").textContent=o.name.replace("Jesper Tjäder, ","");
+  if(!q.has("embed"))history.replaceState(null,"","#"+(i+1));}
+document.getElementById("prev").onclick=()=>{i=(i-1+O.length)%O.length;show()};
+document.getElementById("next").onclick=()=>{i=(i+1)%O.length;show()};
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")document.getElementById("next").click();if(e.key==="ArrowLeft")document.getElementById("prev").click()});
+let sx=null;document.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
+document.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)document.getElementById(dx<0?"next":"prev").click();sx=null});
+if(!q.has("embed"))document.querySelector(".com video").play().catch(()=>{});
+show();
+/* Inbäddad: spela bara när telefonen syns på sidan */
+if(q.has("embed")){const vs=[...document.querySelectorAll("video")];vs.forEach(v=>{v.removeAttribute("autoplay");v.pause()});
+  addEventListener("message",e=>{if(e.data==="pause")vs.forEach(v=>v.pause());if(e.data==="play")document.querySelector(".com video").play().catch(()=>{})});
+  parent.postMessage({riders:"ready",o:i+1},"*");}
+</script>
+</body>
+</html>
