@@ -127,7 +127,7 @@ document.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTo
 /* Läget "Turas om": Community, Åkare, Ansvar spelar en i taget. Den som inte spelar visar sin bild. */
 const com=document.querySelector(".com video"), aVid=document.getElementById("aVid");
 const SEQ=[{v:com,ms:5000},{v:rVid,ms:4500},{v:aVid,ms:4000}];
-let tur=q.get("m")==="tur", tt=null, k=0;
+let tur=q.get("m")!=="site", tt=null, k=0;
 function step(){SEQ.forEach((x,j)=>{if(j!==k){x.v.pause();if(!x.keep)x.v.style.opacity=0}});
   const c=SEQ[k].v; if(!c.getAttribute("src")&&c.dataset.src)c.src=c.dataset.src; try{c.currentTime=0}catch(e){} c.style.opacity=1; c.play().catch(()=>{});
   tt=setTimeout(()=>{k=(k+1)%SEQ.length;step()},SEQ[k].ms);}
