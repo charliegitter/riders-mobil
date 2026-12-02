@@ -52,7 +52,8 @@ a{color:inherit;text-decoration:none}
 .pick .lab span{font-size:12px;color:#cfcfcf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
 .embed .pick{display:none}
 .frame .pick{bottom:116px}
-#rVid{transition:opacity .15s}#rVid,#rImg{cursor:pointer}
+/* Som sajten: Åkare är bara en bild i mobilen, ingen film, ingen knapp */
+#rVid,li:has(#rVid) .pp{display:none!important}
 </style>
 </head>
 <body>
@@ -105,7 +106,7 @@ function icon(btn,v){btn.firstElementChild.innerHTML=v.paused?PLAY:PAUSE;btn.set
 document.querySelectorAll(".pp").forEach(b=>{const v=b.previousElementSibling.querySelector("video");
   ["play","pause"].forEach(ev=>v.addEventListener(ev,()=>icon(b,v)));icon(b,v);
   const go=()=>{if(v.paused){if(!v.getAttribute("src")&&v.dataset.src)v.src=v.dataset.src;v.style.opacity=1;v.play().catch(()=>{})}else v.pause()};
-  b.onclick=go; if(v.id==="rVid")b.previousElementSibling.addEventListener("click",go);});
+  b.onclick=go;});
 function show(){const o=O[i];rImg.src=o.img;rVid.poster=o.img;rVid.removeAttribute("src");rVid.dataset.src=o.vid;rVid.load();rVid.style.opacity=0;icon(rVid.closest("li").querySelector(".pp"),rVid);
   document.getElementById("pNum").textContent=`Förslag ${i+1} av ${O.length}`;document.getElementById("pName").textContent=o.name.replace("Jesper Tjäder, ","");
   if(!q.has("embed"))history.replaceState(null,"","#"+(i+1));}
